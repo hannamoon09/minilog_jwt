@@ -9,7 +9,14 @@ import com.asdf.minilog_auth.entity.User;
 
 public class EntityDtoMapper {
     public static ArticleResponseDto toDto(Article article) { // Article 엔티티를 ArticleResponseDto로 바꾸는 메서드입니다.
-        return ArticleResponseDto.builder().articleId(article.getId()).content(article.getContent()).authorId(article.getAuthor().getId()).authorName(article.getAuthor().getUsername()).createdAt(article.getCreatedAt()).build(); // 게시글 응답에 필요한 값만 골라 담아 반환합니다.
+        return ArticleResponseDto
+                .builder()
+                .articleId(article.getId())
+                .content(article.getContent())
+                .authorId(article.getAuthor().getId())
+                .authorName(article.getAuthor().getUsername())
+                .createdAt(article.getCreatedAt())
+                .build(); // 게시글 응답에 필요한 값만 골라 담아 반환합니다.
     }
 
     public static FollowResponseDto toDto(Follow follow) { // Follow 엔티티를 FollowResponseDto로 바꾸는 메서드입니다.

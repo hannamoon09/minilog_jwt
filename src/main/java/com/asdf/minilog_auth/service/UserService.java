@@ -30,7 +30,9 @@ public class UserService {
 
     @Transactional(readOnly = true) // 조회만 하는 작업이라 읽기 전용으로 둡니다.
     public List<UserResponseDto> getUsers() { // 전체 사용자 목록을 조회하는 메서드입니다.
-        return  userRepository.findAll().stream().map(EntityDtoMapper::toDto).collect(Collectors.toList()); // 모든 유저를 DTO 목록으로 바꿔 반환합니다.
+        return  userRepository.findAll().stream()
+                .map(EntityDtoMapper::toDto)
+                .collect(Collectors.toList()); // 모든 유저를 DTO 목록으로 바꿔 반환합니다.
     }
 
     @Transactional(readOnly = true)
@@ -40,8 +42,10 @@ public class UserService {
 
     @Transactional(readOnly = true)
     public UserResponseDto getUserByUsername(String username) { // username으로 유저를 조회하는 메서드입니다.
-        User user = userRepository.findByUsername(username).orElseThrow(() -> new UserNotFoundException(String.format("해당 이름(%s)를 가진 사용자를 찾을 수 없습니다.", username))); // username에 맞는 유저를 찾습니다.
-        return EntityDtoMapper.toDto(user); // 찾은 유저를 응답 DTO로 바꿔 반환합니다.
+        return userRepository.findByUsername(username).map(EntityDtoMapper::toDto)
+                .orElseThrow(
+                        () -> new UserNotFoundException(String.format("해당 이름(%s)을 가진 사용자를 찾을 수 없습니다.", username))
+                );
     }
 
     public UserResponseDto createUser(UserRequestDto userRequestDto) { // 새 사용자를 생성하는 메서드입니다.
